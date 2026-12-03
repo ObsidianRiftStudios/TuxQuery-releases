@@ -8,6 +8,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Linux-blue?logo=linux&logoColor=white)
 ![Debian](https://img.shields.io/badge/Debian-13-A81D33?logo=debian&logoColor=white)
 ![License](https://img.shields.io/badge/License-Free%20for%20personal%20use-green)
+![Downloads](https://img.shields.io/github/downloads/ObsidianRiftStudios/TuxQuery-releases/total?label=Downloads)
 
 **Instant file search for Linux.** TuxQuery keeps an index of every file name on your computer in memory and updates it live as files change, so a search over millions of files takes a few milliseconds.
 

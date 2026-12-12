@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="studio.png" alt="Obsidian Rift Studios" width="320">
+  <img src="tuxquery.png" alt="TuxQuery logo" width="280">
 </p>
 
 # TuxQuery

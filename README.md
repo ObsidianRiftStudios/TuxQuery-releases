@@ -7,6 +7,9 @@
 ![Rust](https://img.shields.io/badge/Written%20in-Rust-orange?logo=rust&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Linux-blue?logo=linux&logoColor=white)
 ![Debian](https://img.shields.io/badge/Debian-13-A81D33?logo=debian&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&logoColor=white)
+![Fedora](https://img.shields.io/badge/Fedora-45-51A2DA?logo=fedora&logoColor=white)
+![Arch](https://img.shields.io/badge/Arch-rolling-1793D1?logo=archlinux&logoColor=white)
 ![License](https://img.shields.io/badge/License-Free%20for%20personal%20use-green)
 ![Downloads](https://img.shields.io/github/downloads/ObsidianRiftStudios/TuxQuery-releases/total?label=Downloads)
 
@@ -22,25 +25,35 @@ Made by [Obsidian Rift Studios](mailto:support@obsidianrift.net). Free for perso
 
 ![The TuxQuery search menu](docs/screenshots/search-menu.png)
 
-## Download
+## Download and install
 
-Get the latest `.deb` package and its checksum from the **[Releases](../../releases/latest)** page.
+Download the package for your system, and its `.sha256` file, from the [latest release](../../releases/latest).
 
-## Requirements
+| Your system | Package | Install with |
+|---|---|---|
+| Debian 13, Ubuntu 26.04 | `.deb` | `sudo apt install ./tuxquery_*_amd64.deb` |
+| Fedora 45, Ultramarine 45 | `.rpm` | `sudo dnf install ./tuxquery-*.x86_64.rpm` |
+| Arch, CachyOS, EndeavourOS | `.pkg.tar.zst` | `sudo pacman -U ./tuxquery-*-x86_64.pkg.tar.zst` |
 
-- 64-bit Linux. Built and tested on **Debian 13**, and it should run on Debian-based distributions of the same age or newer
-- A graphical desktop (X11 or Wayland) for the search window. The command-line tools work without one
+All packages are for 64-bit x86 computers. Run the commands in the folder that holds the download.
 
-## Install
+To check a download, run this there. Each file it checks should be reported as `OK`:
 
 ```sh
-sha256sum -c tuxquery_<version>_amd64.deb.sha256                      # optional: check the download
-sudo apt install ./tuxquery_<version>_amd64.deb
+sha256sum -c tuxquery*.sha256
 ```
 
-The installer shows the license agreement ([EULA.txt](EULA.txt)) and asks you to accept it. Then start **TuxQuery** from your application menu, or run `tuxquery` in a terminal. The first scan runs in the background and the search window works while it finishes.
+Then start **TuxQuery** from your application menu, or run `tuxquery` in a terminal. The first scan runs in the background and the search window works while it finishes.
 
-To remove it: `sudo apt remove tuxquery`.
+TuxQuery asks you to accept the license agreement ([EULA.txt](EULA.txt)): the `.deb` while installing, the other packages the first time you start it.
+
+- **Requirements:** a graphical desktop (X11 or Wayland) for the search window. The command-line tools work without one.
+- **Fedora:** the package needs Fedora 45's system libraries and will not run on older releases.
+- **Arch-based systems:** update your system first. A distribution that trails behind Arch, such as Manjaro, may not yet have the libraries the package needs.
+- **Network shares on Arch:** pacman does not install optional packages by itself. For SMB shares run `sudo pacman -S --needed polkit cifs-utils smbclient`, and for NFS shares `sudo pacman -S --needed polkit nfs-utils`.
+- **Testing:** development has been on Debian 13. The Fedora and Arch packages are new and have had less testing.
+
+To remove TuxQuery: `sudo apt remove tuxquery`, `sudo dnf remove tuxquery` or `sudo pacman -R tuxquery`.
 
 ## What it does
 
@@ -89,7 +102,7 @@ Run `tuxquery` and press **F1** for the built-in help, which covers getting star
 
 ## License
 
-TuxQuery is **free for personal, non-commercial use**. It is closed-source software: you may not reverse engineer, modify or redistribute it, and commercial use needs written permission from Obsidian Rift Studios. The full terms are in [EULA.txt](EULA.txt). Open-source components used by TuxQuery are listed in the THIRD-PARTY-NOTICES file installed with the program (`/usr/share/doc/tuxquery/`).
+TuxQuery is **free for personal, non-commercial use**. It is closed-source software: you may not reverse engineer, modify or redistribute it, and commercial use needs written permission from Obsidian Rift Studios. The full terms are in [EULA.txt](EULA.txt). Open-source components used by TuxQuery are listed in the THIRD-PARTY-NOTICES file installed with the program (in `/usr/share/doc/tuxquery/` from the `.deb`, `/usr/share/licenses/tuxquery/` from the other packages).
 
 ## Support and commercial licensing
 
@@ -98,5 +111,8 @@ Questions, bug reports, translation corrections and commercial-use requests: **s
 When reporting a problem, please include the output of `tuxquery --version`, or use **Help > About TuxQuery > Copy**.
 
 ---
+
+© 2026 Obsidian Rift Studios. TuxQuery and the Obsidian Rift Studios name and logo are trademarks of Obsidian Rift Studios.
+
 
 © 2026 Obsidian Rift Studios. TuxQuery and the Obsidian Rift Studios name and logo are trademarks of Obsidian Rift Studios.
